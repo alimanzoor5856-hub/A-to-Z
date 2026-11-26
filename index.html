@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABC Learning World | اے بی سی سیکھیں</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eff6ff,#f5f3ff,#ecfdf5);color:#172554}
+header{text-align:center;color:white;padding:28px 12px 42px;background:linear-gradient(110deg,#2563eb,#7c3aed)}
+h1{margin:10px 0;font-size:clamp(28px,5vw,42px)}header p{margin:0;font-size:17px}
+main{max-width:950px;margin:-20px auto 25px;padding:0 14px}.panel{background:white;border-radius:24px;padding:20px;margin-bottom:20px;box-shadow:0 14px 36px #17255418}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:9px 13px;font-weight:bold}
+.card{text-align:center;background:linear-gradient(145deg,#eff6ff,#f5f3ff);border:2px solid #dbeafe;border-radius:22px;padding:20px;margin:18px auto;max-width:650px}
+.letter{font-size:clamp(90px,17vw,145px);font-weight:900;color:#2563eb;line-height:1.1;text-shadow:4px 5px #bfdbfe}.emoji{font-size:70px;margin:5px}
+.word{font-size:clamp(27px,5vw,38px);font-weight:bold;color:#6d28d9}.urdu{font-size:27px;color:#0f766e;font-weight:bold;direction:rtl;margin:7px}
+button{border:0;border-radius:13px;padding:12px 16px;margin:5px;background:#2563eb;color:white;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 4px #1d4ed8}
+button.alt{background:#ede9fe;color:#5b21b6;box-shadow:0 4px #c4b5fd}button.green{background:#16a34a;box-shadow:0 4px #15803d}
+.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:15px}.alphabet button{margin:0;padding:9px 2px;background:#f1f5f9;color:#334155;box-shadow:none}
+.alphabet button.active{background:#dbeafe;border:2px solid #60a5fa;color:#1d4ed8}
+.progress{height:9px;background:#e2e8f0;border-radius:20px;margin-top:14px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#8b5cf6)}
+.quiz{text-align:center;background:#f8fafc;border-radius:18px;padding:18px}.answers{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.answers button{min-width:80px;background:#7c3aed;box-shadow:0 4px #6d28d9}
+#feedback{font-weight:bold;min-height:28px;margin:10px}footer{text-align:center;color:#64748b;padding:5px 10px 25px}
+@media(max-width:650px){.alphabet{grid-template-columns:repeat(7,1fr)}.panel{padding:14px}}
+</style></head><body>
+<header><div>✨ A FUN WAY TO LEARN • کھیل کھیل میں سیکھیں</div><h1>🌈 ABC Learning World</h1><p>English Letters with Urdu Meanings | انگریزی حروف اردو معنی کے ساتھ</p></header>
+<main><section class="panel">
+<div class="row"><span class="pill">📚 Learn A to Z • الف سے زیڈ</span><span class="pill" id="count">Letter 1 of 26</span></div>
+<div class="progress"><span id="bar" style="width:4%"></span></div>
+<div class="card"><div class="letter" id="letter">A a</div><div class="emoji" id="emoji">🍎</div><div class="word" id="word">A for Apple</div><div class="urdu" id="meaning">سیب</div><div>Listen, look and repeat • سنیں، دیکھیں اور دہرائیں</div></div>
+<div style="text-align:center"><button onclick="sayLetter()">🔊 Letter Sound</button><button class="alt" onclick="sayWord()">🗣️ Speak Word</button><button onclick="move(-1)">← Previous</button><button class="green" onclick="move(1)">Next →</button></div>
+<h3 style="text-align:center">Choose a Letter | کوئی حرف منتخب کریں</h3><div class="alphabet" id="alphabet"></div>
+<div class="row" style="justify-content:center;margin-top:15px"><span class="pill">⭐ Stars: <b id="stars">0</b></span><span class="pill">🏅 Correct: <b id="correct">0</b></span></div>
+</section><section class="panel"><div class="quiz"><h2>🎯 Mini Quiz | چھوٹا سا ٹیسٹ</h2><p id="question"></p><div class="answers" id="answers"></div><div id="feedback" aria-live="polite"></div><button class="alt" onclick="newQuiz()">New Question | نیا سوال</button></div></section></main>
+<footer>Made for little learners • ننھے بچوں کے لیے</footer>
+<script>
+const data=[['A','Apple','سیب','🍎'],['B','Ball','گیند','⚽'],['C','Cat','بلی','🐱'],['D','Dog','کتا','🐶'],['E','Elephant','ہاتھی','🐘'],['F','Fish','مچھلی','🐟'],['G','Grapes','انگور','🍇'],['H','House','گھر','🏠'],['I','Ice Cream','آئس کریم','🍦'],['J','Juice','جوس','🧃'],['K','Kite','پتنگ','🪁'],['L','Lion','شیر','🦁'],['M','Mango','آم','🥭'],['N','Nest','گھونسلہ','🪺'],['O','Orange','مالٹا','🍊'],['P','Parrot','طوطا','🦜'],['Q','Queen','ملکہ','👑'],['R','Rabbit','خرگوش','🐰'],['S','Sun','سورج','☀️'],['T','Tiger','شیر','🐯'],['U','Umbrella','چھتری','☂️'],['V','Van','وین','🚐'],['W','Watch','گھڑی','⌚'],['X','Xylophone','زائیلوفون','🎼'],['Y','Yak','یاک','🐂'],['Z','Zebra','زیبرا','🦓']];
+let current=0,stars=0,correct=0,q=0,answered=false;
+function el(id){return document.getElementById(id)}
+function render(){let d=data[current];el('letter').textContent=d[0]+' '+d[0].toLowerCase();el('emoji').textContent=d[3];el('word').textContent=d[0]+' for '+d[1];el('meaning').textContent=d[2];el('count').textContent=`Letter ${current+1} of 26`;el('bar').style.width=((current+1)/26*100)+'%';document.querySelectorAll('.alphabet button').forEach((b,i)=>b.classList.toggle('active',i===current))}
+function move(n){current=(current+n+26)%26;render()}
+data.forEach((d,i)=>{let b=document.createElement('button');b.textContent=d[0];b.onclick=()=>{current=i;render()};el('alphabet').appendChild(b)});
+function speak(t,lang){if(!window.speechSynthesis){alert('Audio is not available in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.8;speechSynthesis.speak(u)}
+function sayLetter(){speak(data[current][0],'en-US')}function sayWord(){speak(data[current][1],'en-US')}
+function newQuiz(){answered=false;q=Math.floor(Math.random()*26);el('question').textContent=`Which letter starts ${data[q][1]}? | ${data[q][1]} کس حرف سے شروع ہوتا ہے؟`;el('feedback').textContent='';el('answers').innerHTML='';let opts=[q];while(opts.length<3){let n=Math.floor(Math.random()*26);if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5).forEach(i=>{let b=document.createElement('button');b.textContent=data[i][0];b.onclick=()=>check(i,b);el('answers').appendChild(b)})}
+function check(i,b){if(answered)return;answered=true;if(i===q){stars++;correct++;el('feedback').textContent='🎉 Excellent! شاباش، بالکل درست!';el('feedback').style.color='#15803d';el('stars').textContent=stars;el('correct').textContent=correct;b.style.background='#16a34a'}else{el('feedback').textContent='Good try! دوبارہ کوشش کریں۔ درست جواب: '+data[q][0];el('feedback').style.color='#b45309';b.style.background='#dc2626'}}
+render();newQuiz();
+</script></body></html>
